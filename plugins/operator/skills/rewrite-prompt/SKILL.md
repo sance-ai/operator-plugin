@@ -22,7 +22,9 @@ make sure `.sance/` is listed in `.gitignore` (add it if not).
 1. **Locate**: `locate_entity(agent_id=…)` if only an agent id is known; then
    `inspect_agent(…, area="prompts")` for the inventory: which prompt is live for the
    language/modality, what references it (tree conditions, pings, campaigns), whether
-   a newer prompt shadows it.
+   a newer prompt shadows it. On an agent with time rules (`time_rules` area) the rules'
+   steps name prompts too, which `referenced_by` does not list (its ping steps are inert
+   there): look for the prompt's id in the rules document (`edit-time-rules`).
 2. **Download**: `export_prompt(product_id, prompt_id)` returns a one-shot link, the
    sha256 and an outline (headings with character offsets). Then:
    `curl -sf -o .sance/<suggested_path> "<url>"`. The link works once and expires in

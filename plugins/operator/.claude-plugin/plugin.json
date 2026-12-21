@@ -1,7 +1,7 @@
 {
   "name": "operator",
-  "description": "Sance AI platform for staff through the sance-ai MCP server: the platform's knowledge base, agent inspection, dialogue debugging, prompt authoring, dialogue tree and knowledge file edits, synthetic-customer tests and client feedback, plus the working methods",
-  "version": "0.14.0",
+  "description": "Sance AI platform for staff through the sance-ai MCP server: the platform's knowledge base, agent inspection, dialogue debugging, prompt authoring, dialogue tree, knowledge file and time rules edits, synthetic-customer tests and client feedback, plus the working methods",
+  "version": "0.15.0",
   "author": {
     "name": "Sance AI"
   }

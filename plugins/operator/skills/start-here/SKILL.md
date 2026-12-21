@@ -22,8 +22,9 @@ anything works. The skills do not repeat it; where one disagrees with it, it win
 `knowledge_map` (the map and the catalog of units), find with `knowledge_search` (English or
 Russian words; API operations and schemas too), read with `knowledge_get(id)` or one section,
 `knowledge_get(id, section=<slug from the outline>)`, which the skills write as `id#section`.
-A unit over 30,000 characters comes back as its outline: ask for sections. Developer content
-needs `audience="all"`.
+A unit over 30,000 characters comes back as its outline: ask for sections. A section comes
+with its own outline only (it and its subsections); the unit's whole outline comes with a
+read of the unit. Developer content needs `audience="all"`.
 
 - **The map** (`map`): entities, from an aim to the mechanisms that can serve it, build
   order, changing a live agent, and the symptom router (what to read and inspect for what is
@@ -79,9 +80,12 @@ working order:
    `knowledge_get("api:<METHOD> <path>")`: parameters, body schema, response.
 3. Read with `api_read`: `company_id`, the path with its ids filled in (`/v1/leads/123`),
    `query` by name. Everything is that company's; another company's object answers 403 or 404.
-4. Write with `api_write` only after reading the object (keep what you read, to put it back)
-   and after the person approved the exact request: company, method, path and body. It is live
-   at once and a delete keeps no copy. A timeout may still have written: read before retrying.
+   A POST that its knowledge page marks "Reads only" (a search, a preview) is a read too:
+   `api_read(path=..., method="POST", body={...})`, no approval needed.
+4. Write with `api_write` (every other POST, and every PUT, PATCH and DELETE) only after
+   reading the object (keep what you read, to put it back) and after the person approved the
+   exact request: company, method, path and body. It is live at once and a delete keeps no
+   copy. A timeout may still have written: read before retrying.
 
 The API tools refuse admin-only operations (403), companies that mask personal data, and file
 uploads (JSON only), and cut a body over 30,000 characters: narrow with filters or a smaller
@@ -114,6 +118,7 @@ products); product id → `product_overview`; only a name → ask for the id or 
 | Why did the bot say/do that in THIS dialogue (no escalation, no ping, wrong stage) | `debug-dialogue` |
 | Nothing works: channels, CRM sync, lead import, outreach | `check-agent-setup` |
 | Change a tree node (routing, instructions, actions), add or replace a knowledge file | `edit-tree-and-knowledge` |
+| Set up or change follow-ups, meeting reminders, stage messages, giving up on silent leads; move an agent from pings to time rules | `edit-time-rules` |
 | Rewrite or fix one prompt | `rewrite-prompt` |
 | Split a monolith prompt into a core and playbooks | `decompose-into-playbooks` |
 | Test with simulated customers, compare a draft with live | `test-with-synthetic-customers` |
@@ -122,6 +127,14 @@ products); product id → `product_overview`; only a name → ask for the id or 
 
 Dialogues for a question about many: `find_dialogues` (ids with non-personal facts; filter ids
 from `dialogue_filter_options`). "How does X work / can the platform do Y": the knowledge base.
+
+What an agent does on its own as time passes (follow-ups, meeting reminders, stage messages,
+giving up on a silent lead) is its time rules when it has them: `time_rules_revision` set on
+the agent, inspection area `time_rules`, knowledge unit `time-rules`. Its ping configs,
+stage-triggered messages, reminder settings and lead expiry are then stored, do nothing and
+refuse changes (409). An agent without time rules runs on those old settings
+(`schedules-and-follow-ups`, `calendar`, `leads-and-stages`). Check which before explaining or
+changing any of it.
 
 ## Tool etiquette
 
@@ -164,6 +177,9 @@ the tool's own permission prompt is not that go-ahead.
 - **Tree nodes and knowledge files** (`edit-tree-and-knowledge`): `save_dialogue_node` and
   `save_knowledge_document` change the live agent AT ONCE and keep no earlier version. A new
   prompt version waits disabled; these do not. Keep what you read before the change.
+- **Time rules** (`edit-time-rules`): the `PUT` and `DELETE` of an agent's rules go through
+  `api_write` and are live at once; the first `PUT` moves the agent's whole timed work off its
+  old settings and cancels their queued messages. The preview writes nothing (`api_read`).
 - **Synthetic customers** (`test-with-synthetic-customers`): `create_sim_personas`,
   `update_sim_persona`, `draft_sim_persona`, `run_sim_personas` spend the company's tokens.
 - **Client feedback** (`work-client-feedback`): `reply_feedback_comment`,

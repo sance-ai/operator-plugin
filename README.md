@@ -2,8 +2,9 @@
 
 Claude Code plugin for Sance AI staff: connects the platform's `sance-ai` MCP server and
 installs the skills for working on a company's agents — the platform's knowledge base,
-configuration review, dialogue debugging, prompt authoring, synthetic-customer tests, client
-feedback and research across many dialogues.
+configuration review, dialogue debugging, prompt authoring, time rules (follow-ups, reminders,
+stage messages), synthetic-customer tests, client feedback and research across many
+dialogues.
 
 ## Install (once per laptop)
 
@@ -48,7 +49,9 @@ unchanged).
     historical LLM system prompts, synthetic-customer tests, client feedback and dialogue
     transcripts in bulk;
   - `api_read` and `api_write`: the platform's published HTTP API for the one company each
-    call names (`company_id`), as you limited to that company, with no admin rights;
+    call names (`company_id`), as you limited to that company, with no admin rights.
+    `api_read` performs GETs and the POSTs whose knowledge page marks them "Reads only"
+    (searches, previews); `api_write` every other POST, PUT, PATCH and DELETE;
   - `create_operator_token`, `list_operator_tokens`, `revoke_operator_token`: operator
     tokens, the credential of an installation that should reach one company only (the
     knowledge tools and the API tools for that company).
@@ -61,6 +64,10 @@ unchanged).
   - `check-agent-setup` — integration/readiness sweep;
   - `edit-tree-and-knowledge` — change one node of a dialogue tree, or add or replace a
     knowledge file, after the user's approval of the exact change (live at once);
+  - `edit-time-rules` — set up or change an agent's follow-ups, meeting reminders, stage
+    messages and give-up as time rules, or move an agent from its pings to them: draft,
+    preview on scenarios and live conversations, save after the user's approval of the exact
+    document (live at once; the first save moves the whole agent);
   - `rewrite-prompt` — draft a new prompt version, get the user's explicit approval of
     the exact text, save it (disabled by default);
   - `decompose-into-playbooks` — split a monolith prompt into a core + playbooks and
@@ -83,7 +90,8 @@ Everything is read-only except:
   `draft_sim_persona`, `run_sim_personas`): test data and token spend;
 - the client-feedback writes (`reply_feedback_comment`, `move_feedback_card`,
   `set_feedback_comment_state`): visible to the client under the signed-in user's identity;
-- `api_write`: any published write of the API, live for the named company at once;
+- `api_write`: any published write of the API, live for the named company at once (an
+  agent's time rules among them);
 - `create_operator_token` and `revoke_operator_token`: a token is shown once, and a revoked
   one stops working at once.
 
