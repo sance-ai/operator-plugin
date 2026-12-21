@@ -1,6 +1,6 @@
 ---
 name: check-agent-setup
-description: Use when a Sance agent seems broadly broken or freshly set up — channels not receiving/sending, CRM leads not importing or syncing, outreach not dispatching, knowledge base not answering. The readiness sweep across integration areas with the sance-ai MCP tools.
+description: Use when a Sance agent seems broadly broken or freshly set up — channels not receiving/sending, CRM leads not importing or syncing, outreach not dispatching, follow-ups or reminders going out nowhere, knowledge base not answering. The readiness sweep across integration areas with the sance-ai MCP tools.
 ---
 
 # Check an agent's setup (readiness sweep)
@@ -31,10 +31,18 @@ silent gate failing early in a chain; the facts are built to expose exactly thos
 
 `inspect_agent` per area the router names for the symptom; for a full readiness audit, all
 of them (`agent_channels`, `crm_integrations`, `outreach_campaigns`, `knowledge_base`,
-`schedule_and_pings`, `prepared_messages`, `agent_config`, and `ab_tests`, `stage_triggered`
-when experiments or stage-triggered messages are involved). Read each against its `Check it`.
-Facts often point across areas: follow the pointer, and walk a broken chain the way the
-symptom's guide orders it.
+`time_rules`, `schedule_and_pings`, `prepared_messages`, `agent_config`, and `ab_tests`,
+`stage_triggered` when experiments or stage-triggered messages are involved). Read each
+against its `Check it`. Facts often point across areas: follow the pointer, and walk a broken
+chain the way the symptom's guide orders it.
+
+`time_rules` first says which world runs the agent's follow-ups, reminders, stage messages
+and give-up (`state.runs_on_time_rules`). On time rules, its `findings`, `timers`,
+`pokes_waiting` and `recent_runs` are the health of all four (`time-rules#inspection-facts`),
+and the ping configs, stage-triggered messages, calendar reminder steps and lead expiry are
+stored and inert for this agent: not broken, whatever their facts say. `schedule_and_pings`
+still gives the sending hours. On the old settings, `schedule_and_pings` and
+`stage_triggered` are what runs, and `time_rules` has nothing more to say.
 
 ## When config looks fine
 

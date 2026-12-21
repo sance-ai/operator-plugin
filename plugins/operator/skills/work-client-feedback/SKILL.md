@@ -32,8 +32,9 @@ it fixed, and close the loop with the client — without ever writing to the cli
    a client preference, not a bug: say so instead of inventing a fix.
 5. **Fix through the usual workflows**, each with its own approvals: `rewrite-prompt` (a new prompt
    version), `decompose-into-playbooks` / `create_prompt` (a playbook), `edit-tree-and-knowledge`
-   (one tree node, a knowledge file), dashboard changes for anything the MCP cannot write (pings,
-   settings, deleting a node) — describe them exactly for the user. Where useful, check the fix
+   (one tree node, a knowledge file), `edit-time-rules` (follow-ups, reminders, stage messages,
+   a give-up), dashboard changes for anything the MCP cannot write (settings, deleting a node) —
+   describe them exactly for the user. Where useful, check the fix
    with `test-with-synthetic-customers` (the client's dialogue makes a good persona:
    `draft_sim_persona`).
 6. **Close the loop with the client** — only after the user approves each step:
